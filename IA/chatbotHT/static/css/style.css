@@ -1,0 +1,206 @@
+:root {
+  /* Variables de Color para Tema Oscuro */
+  --primary-color: #78a1f7; /* Azul más claro para acentos en oscuro */
+  --background-color: #121212; /* Fondo muy oscuro */
+  --container-bg: #1e1e1e; /* Fondo del contenedor ligeramente más claro que el body */
+  --text-color: #e0e0e0; /* Texto claro para contraste */
+  --user-bubble-bg: #3a5c88; /* Azul oscuro para mensajes de usuario */
+  --bot-bubble-bg: #2b2b2b;  /* Gris oscuro para mensajes del bot */
+  --shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Sombra más pronunciada en oscuro */
+  --border-color: #333333; /* Bordes sutiles */
+  --scroll-thumb-bg: #4a4a4a; /* Color del thumb del scrollbar */
+
+  --border-radius-lg: 15px;
+  --border-radius-sm: 8px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--background-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  color: var(--text-color); /* Color de texto base */
+}
+
+.chat-container {
+  background: var(--container-bg);
+  width: 450px;
+  height: 80vh;
+  max-height: 700px;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Encabezado --- */
+.header {
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color); /* Borde más oscuro */
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+/* --- Sección de Carga --- */
+.upload-section {
+  margin-bottom: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.subtitle {
+  font-size: 1em;
+  color: var(--text-color);
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.upload-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.file-input {
+  flex-grow: 1;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--bot-bubble-bg); /* Fondo del input oscuro */
+  color: var(--text-color); /* Texto del input claro */
+}
+/* Para que el texto "No file chosen" sea visible */
+.file-input::file-selector-button {
+  color: var(--text-color);
+  background-color: var(--border-color);
+  border: none;
+  padding: 8px 12px;
+  border-radius: var(--border-radius-sm);
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+
+.upload-button {
+  background-color: #5a5a5a; /* Gris oscuro para acción secundaria */
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.upload-button:hover {
+  background-color: #6a6a6a;
+}
+
+.upload-status {
+  margin-top: 5px;
+  font-size: 0.85em;
+  color: #a0a0a0; /* Gris claro para el estado */
+}
+
+/* --- Área de Mensajes --- */
+.messages-display {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: var(--border-radius-sm);
+  background-color: #252525; /* Fondo del historial de mensajes */
+}
+
+/* Estilo de la barra de desplazamiento */
+.messages-display::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-display::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb-bg);
+  border-radius: 3px;
+}
+
+/* Contenedor individual del mensaje */
+.msg { 
+  margin: 10px 0; 
+  display: flex;
+}
+
+/* Burbuja del Bot (Izquierda) */
+.bot { 
+  justify-content: flex-start;
+}
+.bot .message-bubble {
+  background-color: var(--bot-bubble-bg);
+  color: var(--text-color);
+  border-radius: 5px 20px 20px 20px;
+}
+
+/* Burbuja del Usuario (Derecha) */
+.user { 
+  justify-content: flex-end;
+}
+.user .message-bubble {
+  background-color: var(--user-bubble-bg);
+  color: white; /* Texto blanco en las burbujas del usuario para contraste */
+  border-radius: 20px 5px 20px 20px;
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: 10px 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); /* Sombra más oscura para profundidad */
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+
+/* --- Formulario de Entrada --- */
+.chat-input-form {
+  display: flex;
+  gap: 10px;
+}
+
+.user-input {
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  outline: none;
+  font-size: 1em;
+  background-color: var(--bot-bubble-bg); /* Fondo del input oscuro */
+  color: var(--text-color); /* Texto del input claro */
+  transition: border-color 0.3s;
+}
+
+.user-input:focus {
+  border-color: var(--primary-color);
+}
+
+.send-button {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.send-button:hover {
+  background-color: #5d89e0; /* Un poco más oscuro en hover */
+}

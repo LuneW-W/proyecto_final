@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatbot Inteligente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div id="chatbox" class="chat-container">
+
+    <div class="header">
+      <h2 class="title">🤖 Chat Inteligente</h2>
+    </div>
+
+    <div class="upload-section">
+      <h3 class="subtitle">📄 Cargar Documento</h3>
+      <form id="uploadForm" class="upload-form" enctype="multipart/form-data">
+        <input type="file" id="fileInput" name="file" accept=".pdf,.txt,.docx" class="file-input" />
+        <button type="submit" class="upload-button">Subir</button>
+      </form>
+      <div id="uploadStatus" class="upload-status"></div>
+    </div>
+
+    <div id="messages" class="messages-display">
+      </div>
+    
+    <form id="chatForm" class="chat-input-form">
+      <input type="text" id="userInput" placeholder="Escribe tu mensaje..." autocomplete="off" class="user-input" />
+      <button type="submit" class="send-button">Enviar</button>
+    </form>
+
+  </div>
+
+   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
